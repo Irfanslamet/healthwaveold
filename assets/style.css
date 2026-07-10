@@ -1,0 +1,288 @@
+body {
+    margin: 0;
+    background: #eef4ff;
+    font-family: 'Segoe UI', sans-serif;
+    color: #1f2937;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.navbar-left,
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1e3a8a;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.container {
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* SEARCH */
+.search {
+    margin: 16px 0;
+}
+.search input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: none;
+    background: #eef3fa;
+}
+
+/* CARD */
+.card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    margin-bottom: 20px;
+}
+
+/* UPCOMING */
+.upcoming {
+    background: #1e88e5;
+    color: white;
+}
+
+.upcoming .doctor {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.upcoming img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+}
+
+.upcoming .info small {
+    opacity: .9;
+}
+
+.upcoming .time {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.upcoming .btn {
+    margin-top: 14px;
+    background: white;
+    color: #1e88e5;
+    padding: 10px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+}
+
+/* POPULAR DOCTOR */
+.doctor-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.doctor-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.doctor-card small {
+    color: #6b7280;
+}
+
+.doctor-card a {
+    margin-left: auto;
+    background: #eef3fa;
+    padding: 8px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #1e88e5;
+    font-weight: 600;
+}
+
+.btn,
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: none;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn {
+    background: #1e88e5;
+    color: #ffffff;
+}
+
+.back-btn {
+    background: #1e88e5;
+    color: #ffffff;
+}
+
+.btn:hover,
+.back-btn:hover {
+    background: #1565c0;
+}
+
+/* DOCTOR DETAIL */
+.doctor-detail {
+    text-align: center;
+}
+
+.doctor-detail img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+
+.rating {
+    color: #fbbf24;
+    font-size: 14px;
+    margin: 6px 0 16px;
+}
+
+/* DATE & TIME PILLS */
+.pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.pill {
+    padding: 10px 14px;
+    background: #eef3fa;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pill input {
+    display: none;
+}
+
+.pill input:checked + span {
+    background: #1e88e5;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 14px;
+}
+
+/* AUTH (LOGIN & REGISTER) */
+* {
+    box-sizing: border-box;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e88e5, #42a5f5);
+}
+
+.auth-card {
+    background: white;
+    width: 380px;
+    padding: 32px 28px; /* kiri-kanan diperlebar */
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    text-align: center;
+}
+
+.auth-card h2 {
+    margin-bottom: 6px;
+}
+
+.auth-card p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 22px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px 16px; /* ruang dalam input */
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #1e88e5;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    background: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.auth-card a {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #1e88e5;
+    text-decoration: none;
+}
+
+.auth-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.auth-brand img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}

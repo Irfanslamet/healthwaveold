@@ -1,0 +1,406 @@
+# White Box Testing — koneksi.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 1
+
+Perhitungan:
+
+V(G)=1+1=2
+
+## Independent Path
+
+| Path | Jalur Program                                  |
+| ---- | ---------------------------------------------- |
+| P1   | Start → Koneksi database berhasil              |
+| P2   | Start → Koneksi database gagal → Error koneksi |
+
+## Hasil Pengujian
+
+| No | Pengujian                   | Hasil |
+| -- | --------------------------- | ----- |
+| 1  | Database berhasil terhubung | Valid |
+| 2  | Database gagal terhubung    | Valid |
+
+---
+
+# White Box Testing — login.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 4
+
+Perhitungan:
+
+V(G)=4+1=5
+
+## Independent Path
+
+| Path | Jalur Program                                                                          |
+| ---- | -------------------------------------------------------------------------------------- |
+| P1   | Start → Input login → User ditemukan → Password benar → Role dokter → Dashboard dokter |
+| P2   | Start → Input login → User ditemukan → Password benar → Role pasien → Dashboard pasien |
+| P3   | Start → Input login → User ditemukan → Password salah → Error password                 |
+| P4   | Start → Input login → User tidak ditemukan → Error email                               |
+| P5   | Start → Form login belum dikirim                                                       |
+
+## Hasil Pengujian
+
+| No | Pengujian             | Hasil |
+| -- | --------------------- | ----- |
+| 1  | Login dokter berhasil | Valid |
+| 2  | Login pasien berhasil | Valid |
+| 3  | Password salah        | Valid |
+| 4  | Email tidak ditemukan | Valid |
+
+---
+
+# White Box Testing — register.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 4
+
+Perhitungan:
+
+V(G)=4+1=5
+
+## Independent Path
+
+| Path | Jalur Program                                                |
+| ---- | ------------------------------------------------------------ |
+| P1   | Start → Form register dibuka                                 |
+| P2   | Start → Input register → Email sudah terdaftar → Error email |
+| P3   | Start → Input register → Register berhasil                   |
+| P4   | Start → Input register → Query gagal → Register gagal        |
+| P5   | Start → Password di-hash → Data disimpan                     |
+
+## Hasil Pengujian
+
+| No | Pengujian               | Hasil |
+| -- | ----------------------- | ----- |
+| 1  | Register akun baru      | Valid |
+| 2  | Register email duplikat | Valid |
+| 3  | Register gagal          | Valid |
+
+---
+
+# White Box Testing — logout.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 0
+
+Perhitungan:
+
+V(G)=0+1=1
+
+## Independent Path
+
+| Path | Jalur Program                                |
+| ---- | -------------------------------------------- |
+| P1   | Start → Session dihancurkan → Redirect login |
+
+## Hasil Pengujian
+
+| No | Pengujian       | Hasil |
+| -- | --------------- | ----- |
+| 1  | Logout berhasil | Valid |
+
+---
+
+# White Box Testing — dokter/dashboard.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 3
+
+Perhitungan:
+
+V(G)=3+1=4
+
+## Independent Path
+
+| Path | Jalur Program                                          |
+| ---- | ------------------------------------------------------ |
+| P1   | Start → Session dokter valid → Menampilkan appointment |
+| P2   | Start → Session dokter tidak valid → Redirect login    |
+| P3   | Start → Data appointment tersedia → Tampilkan data     |
+| P4   | Start → Data appointment kosong                        |
+
+## Hasil Pengujian
+
+| No | Pengujian                    | Hasil |
+| -- | ---------------------------- | ----- |
+| 1  | Menampilkan dashboard dokter | Valid |
+| 2  | Redirect selain dokter       | Valid |
+| 3  | Menampilkan data appointment | Valid |
+
+---
+
+# White Box Testing — dokter/hasil.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 2
+
+Perhitungan:
+
+V(G)=2+1=3
+
+## Independent Path
+
+| Path | Jalur Program                                          |
+| ---- | ------------------------------------------------------ |
+| P1   | Start → Input hasil diagnosis → Data berhasil diupdate |
+| P2   | Start → Query update gagal                             |
+| P3   | Start → Role bukan dokter → Redirect login             |
+
+## Hasil Pengujian
+
+| No | Pengujian              | Hasil |
+| -- | ---------------------- | ----- |
+| 1  | Submit hasil diagnosis | Valid |
+| 2  | Update diagnosis gagal | Valid |
+| 3  | Redirect selain dokter | Valid |
+
+---
+
+# White Box Testing — dokter/jadwal.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 1
+
+Perhitungan:
+
+V(G)=1+1=2
+
+## Independent Path
+
+| Path | Jalur Program                 |
+| ---- | ----------------------------- |
+| P1   | Start → Data jadwal ditemukan |
+| P2   | Start → Data jadwal kosong    |
+
+## Hasil Pengujian
+
+| No | Pengujian                      | Hasil |
+| -- | ------------------------------ | ----- |
+| 1  | Menampilkan jadwal appointment | Valid |
+| 2  | Jadwal kosong                  | Valid |
+
+---
+
+# White Box Testing — pasien/appointment.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 3
+
+Perhitungan:
+
+V(G)=3+1=4
+
+## Independent Path
+
+| Path | Jalur Program                                      |
+| ---- | -------------------------------------------------- |
+| P1   | Start → Halaman appointment dibuka                 |
+| P2   | Start → Input appointment → Data berhasil disimpan |
+| P3   | Start → Input appointment → Query gagal            |
+| P4   | Start → Menampilkan daftar dokter                  |
+
+## Hasil Pengujian
+
+| No | Pengujian                   | Hasil |
+| -- | --------------------------- | ----- |
+| 1  | Membuka halaman appointment | Valid |
+| 2  | Appointment berhasil        | Valid |
+| 3  | Appointment gagal           | Valid |
+| 4  | Menampilkan daftar dokter   | Valid |
+
+---
+
+# White Box Testing — pasien/cetak_view.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 1
+
+Perhitungan:
+
+V(G)=1+1=2
+
+## Independent Path
+
+| Path | Jalur Program                          |
+| ---- | -------------------------------------- |
+| P1   | Start → Data hasil diagnosis tersedia  |
+| P2   | Start → Hasil diagnosis belum tersedia |
+
+## Hasil Pengujian
+
+| No | Pengujian                         | Hasil |
+| -- | --------------------------------- | ----- |
+| 1  | Menampilkan hasil diagnosis       | Valid |
+| 2  | Menampilkan status menunggu hasil | Valid |
+
+---
+
+# White Box Testing — pasien/cetak.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 1
+
+Perhitungan:
+
+V(G)=1+1=2
+
+## Independent Path
+
+| Path | Jalur Program                                     |
+| ---- | ------------------------------------------------- |
+| P1   | Start → Data appointment ditemukan → Generate PDF |
+| P2   | Start → Data appointment tidak ditemukan → Error  |
+
+## Hasil Pengujian
+
+| No | Pengujian                        | Hasil |
+| -- | -------------------------------- | ----- |
+| 1  | Cetak PDF berhasil               | Valid |
+| 2  | Data appointment tidak ditemukan | Valid |
+
+---
+
+# White Box Testing — pasien/dokter.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 3
+
+Perhitungan:
+
+V(G)=3+1=4
+
+## Independent Path
+
+| Path | Jalur Program                        |
+| ---- | ------------------------------------ |
+| P1   | Start → Data dokter ditemukan        |
+| P2   | Start → Data dokter tidak ditemukan  |
+| P3   | Start → Booking appointment berhasil |
+| P4   | Start → Form booking belum dikirim   |
+
+## Hasil Pengujian
+
+| No | Pengujian                    | Hasil |
+| -- | ---------------------------- | ----- |
+| 1  | Menampilkan detail dokter    | Valid |
+| 2  | Booking appointment berhasil | Valid |
+| 3  | Dokter tidak ditemukan       | Valid |
+
+---
+
+# White Box Testing — pasien/riwayat.php
+
+## Cyclomatic Complexity
+
+Rumus:
+
+V(G)=P+1
+
+Jumlah:
+
+* Predicate Node (P) = 5
+
+Perhitungan:
+
+V(G)=5+1=6
+
+## Independent Path
+
+| Path | Jalur Program                                                               |
+| ---- | --------------------------------------------------------------------------- |
+| P1   | Start → Session pasien valid → Riwayat ditemukan → Hasil diagnosis tersedia |
+| P2   | Start → Session pasien valid → Riwayat ditemukan → Menunggu hasil diagnosis |
+| P3   | Start → Session pasien valid → Riwayat kosong                               |
+| P4   | Start → Session tidak valid → Redirect login                                |
+| P5   | Start → Loop data appointment                                               |
+| P6   | Start → Menampilkan detail hasil appointment                                |
+
+## Hasil Pengujian
+
+| No | Pengujian                         | Hasil |
+| -- | --------------------------------- | ----- |
+| 1  | Menampilkan riwayat appointment   | Valid |
+| 2  | Menampilkan status menunggu hasil | Valid |
+| 3  | Redirect jika belum login         | Valid |
+| 4  | Riwayat kosong                    | Valid |

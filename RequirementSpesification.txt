@@ -1,0 +1,164 @@
+HEALTHWAVE - REQUIREMENT SPECIFICATION
+========================================
+
+KEBUTUHAN FUNGSIONAL (Functional Requirements)
+
+================================================================================
+USER STORY                          | PRIORITAS TINGGI              | PRIORITAS SEDANG           | PRIORITAS RENDAH
+================================================================================
+
+Sebagai pasien, saya ingin         | - Sistem registrasi yang     | - Notifikasi reminder      | - Integrasi dengan media
+mendaftar dengan mudah             |   user-friendly dan cepat    | - Pilihan metode login     | sosial untuk sharing
+untuk mengakses layanan            | - Validasi email otomatis    | - Verifikasi 2 faktor     | - Rating dan review dokter
+kesehatan                           | - Data disimpan aman         | - Reset password via email | - Forum komunitas pasien
+                                    |                              |                            |
+================================================================================
+
+Sebagai pasien, saya ingin         | - Dapat melihat jadwal       | - Filter dokter berdasarkan| - Notifikasi WhatsApp
+membuat appointment dengan         |   dokter yang tersedia       | spesialisasi               | - Pembayaran online
+dokter                              | - Booking appointment mudah  | - Reminder appointment     | - Cicilan pembayaran
+                                    | - Konfirmasi via email       | - Rescheduling appointment | - Integrase dengan asuransi
+                                    | - Antibookdouble appointment |                            |
+================================================================================
+
+Sebagai pasien, saya ingin         | - Melihat riwayat lengkap    | - Download PDF riwayat     | - Export ke format Excel
+melihat riwayat pemeriksaan        |   pemeriksaan                | - Share riwayat dengan     | - Print langsung dari app
+saya                                | - Lihat hasil lab dan foto   |   dokter lain              | - Cloud sync otomatis
+                                    | - Resep dan rekomendasi      | - Timeline riwayat visual  |
+================================================================================
+
+Sebagai pasien, saya ingin         | - Cetak laporan medis        | - Watermark pada dokumen   | - Tanda tangan digital
+mencetak laporan pemeriksaan       |   dengan format profesional  | - Scan dokumen             | - Notaris digital
+untuk keperluan administratif      | - Format PDF berkualitas      | - Backup otomatis         | - Sertifikat kesehatan
+                                    | - Header & footer lengkap    |                            |
+================================================================================
+
+Sebagai dokter, saya ingin         | - Dashboard yang user-friendly| - Lihat statistik pasien   | - Integrasi E-learning
+mengelola jadwal praktik saya      | - Tambah/ubah jadwal        | - Analisis tren penyakit  | - Rekomendasi treatment AI
+dengan mudah                        | - Cegah konflik jadwal       | - Laporan revenue          | - Telemedicine integration
+                                    | - Notifikasi appointment     |                            |
+================================================================================
+
+Sebagai dokter, saya ingin         | - Form input data pasien      | - Foto-foto pemeriksaan    | - Voice note pemeriksaan
+mencatat hasil pemeriksaan        | - Lihat hasil lab & imaging  | - Rekomendasi obat real-   | - Diagnosis suggestion
+dengan lengkap                      | - List resep & obat          |   time database            | - AI-powered diagnosis
+                                    | - Simpan otomatis            |                            |
+================================================================================
+
+Sebagai dokter, saya ingin         | - Lihat daftar jadwal        | - Reminder pasien          | - SMS reminder otomatis
+melihat daftar appointment        | - Status kehadiran pasien    | - Reschedule appointment   | - Voice call reminder
+hari ini                            | - Total appointment harian   | - No-show tracking         |
+                                    | - Durasi per appointment     |                            |
+================================================================================
+
+Sebagai admin, saya ingin          | - Kelola akun dokter         | - Set fee dokter           | - Laporan keuangan detail
+mengelola data pengguna            | - Kelola akun pasien         | - Backup database          | - Audit trail lengkap
+(dokter dan pasien)                | - Verifikasi dokter & SIP    | - Analytics dashboard      | - GDPR compliance
+                                    | - Hapus akun yang tidak aktif|                            |
+================================================================================
+
+Sebagai admin, saya ingin          | - Dashboard admin            | - Multi-level filtering    | - Predictive analytics
+melihat laporan dan analisis       | - Laporan pasien aktif       | - Custom report builder    | - Real-time notifications
+sistem                              | - Laporan appointment        | - Export laporan           | - Advanced visualization
+                                    | - Laporan revenue total      |                            |
+================================================================================
+
+Sebagai pengguna, saya ingin       | - Login dengan username & pwd | - Remember me option      | - Biometric login
+sistem yang aman untuk            | - Session timeout            | - Login history           | - Single Sign-On (SSO)
+melindungi data saya               | - Hak akses berbeda per role | - IP whitelist            |
+                                    | - Logout otomatis            |                            |
+================================================================================
+
+Sebagai pengguna, saya ingin       | - Loading cepat              | - Responsive design        | - Dark mode
+interface yang user-friendly       | - Navigasi intuitif          | - Keyboard shortcut        | - Multi-language support
+dan mudah digunakan                 | - Konsisten design           | - Accessibility (WCAG)     | - Custom theme
+                                    | - Error message jelas        |                            |
+================================================================================
+
+Sebagai pasien, saya ingin         | - Form appointment mudah     | - Calendar view            | - Availability check
+appointment dapat                 | - Konfirmasi otomatis        | - Instant booking          | - Waiting list feature
+dipermudah dan dipercepat          | - Email reminder             | - Payment integration      |
+                                    | - Notifikasi appointment     |                            |
+================================================================================
+
+Sebagai dokter, saya ingin         | - Template resep tersedia    | - Database obat lengkap    | - Drug interaction checker
+mempermudah pembuatan resep        | - Pilih obat dari list       | - Dosis recommendation     | - Allergy alert
+dengan cepat                        | - Print langsung siap        | - Resep digital            | - QR code resep
+                                    | - Validasi dosis otomatis    |                            |
+================================================================================
+
+KEBUTUHAN NON-FUNGSIONAL (Non-Functional Requirements)
+
+================================================================================
+ASPEK                              | DESKRIPSI
+================================================================================
+
+Performa                           | - Response time < 2 detik
+                                    | - Uptime 99.5% (24/7)
+                                    | - Handle 1000+ concurrent users
+                                    | - Database query < 1 detik
+
+Keamanan                           | - Enkripsi SSL/TLS
+                                    | - Password hashing dengan bcrypt
+                                    | - SQL injection prevention
+                                    | - Cross-site scripting (XSS) prevention
+                                    | - Rate limiting untuk login attempts
+                                    | - Data backup harian
+
+Skalabilitas                       | - Database dapat di-scale horizontal
+                                    | - Load balancing untuk multi-server
+                                    | - CDN untuk static assets
+                                    | - Caching mechanism
+
+Maintainability                    | - Code documentation lengkap
+                                    | - Version control dengan Git
+                                    | - Automated testing
+                                    | - Logging system
+
+Compliance                         | - HIPAA compliance (kesehatan)
+                                    | - GDPR compliance (data protection)
+                                    | - PDP (Perlindungan Data Pribadi) Indonesia
+                                    | - Standar e-health Indonesia
+
+User Experience                    | - Mobile-responsive
+                                    | - Loading < 3 detik
+                                    | - Intuitive navigation
+                                    | - Accessibility untuk disable users
+                                    | - Multi-language support
+
+================================================================================
+
+FITUR TAMBAHAN (Future Enhancement)
+
+================================================================================
+1. Telemedicine
+   - Video consultation dengan dokter
+   - Screen sharing untuk hasil lab
+   - Recording consultation (dengan consent)
+
+2. Health Tracking
+   - Monitor vital signs (tekanan darah, berat badan, suhu)
+   - Trend analysis
+   - Integration dengan wearable devices
+
+3. Prescription Management
+   - E-prescription ke apotek
+   - Reminder minum obat
+   - Pharmacy integration
+
+4. AI & Machine Learning
+   - Disease prediction
+   - Treatment recommendation
+   - Chatbot untuk FAQ
+
+5. Payment Gateway
+   - Online payment (CC, e-wallet, transfer bank)
+   - Invoice management
+   - Receipt generation
+
+6. Integration
+   - Lab result integration
+   - Imaging result integration
+   - EMR dari fasilitas lain
+
+================================================================================
